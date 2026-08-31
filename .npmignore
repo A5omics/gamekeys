@@ -1,0 +1,7 @@
+.github/
+coverage/
+demo/
+scripts/
+src/
+test/
+*.tgz

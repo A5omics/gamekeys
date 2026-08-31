@@ -1,0 +1,45 @@
+name: Bug report
+description: Report reproducible matching, labeling, packaging, or browser behavior.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove private data and reduce the problem to the smallest reproducible event and binding.
+  - type: input
+    id: version
+    attributes:
+      label: gamekeys version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime or browser
+      placeholder: Firefox 141 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the binding, the event's key/code fields, and the observed result.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Keyboard layout relevant?
+      options:
+        - Yes
+        - No
+        - Unknown
+    validations:
+      required: true
