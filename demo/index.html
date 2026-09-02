@@ -5,240 +5,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="An interactive field guide to physical, logical, and named browser key bindings with gamekeys."
+      content="Tiny, explicit keyboard bindings for browser games."
     />
-    <title>gamekeys — keyboard intent field manual</title>
+    <title>gamekeys</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%23f04b32%22/><path d=%22M17 17h9v13l10-13h11L35 31l13 16H37L26 33v14h-9z%22 fill=%22%23f4edda%22/></svg>"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23111%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2228%22 fill=%22white%22>gk</text></svg>"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="masthead" id="top">
-      <a class="wordmark" href="#top" aria-label="gamekeys home">
-        <span class="wordmark-mark">GK</span>
-        <span>gamekeys</span>
-      </a>
-      <div class="document-id">
-        <span>FIELD MANUAL</span>
-        <span>WEB INPUT / 001</span>
-        <span>REV. 2026.08</span>
-      </div>
-      <nav aria-label="Primary navigation">
-        <a href="#tester">Tester</a>
-        <a href="#method">Method</a>
-        <a href="https://github.com/Atomics-hub/gamekeys">Source ↗</a>
-      </nav>
-    </header>
-
     <main>
-      <section class="opening" aria-labelledby="opening-title">
-        <div class="opening-copy">
-          <p class="kicker">Browser keyboard intent, without the guesswork</p>
-          <h1 id="opening-title">
-            ONE PRESS.<br />
-            <span>ONE MEANING.</span>
-          </h1>
-          <p class="intro">
-            A tiny input protocol for games that separates where a key lives,
-            what character it produces, and what control it names.
-          </p>
-          <div class="install-strip" aria-label="Install command">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code>npm install gamekeys</code>
-            <button id="copy-install" type="button">Copy command</button>
-          </div>
+      <header>
+        <strong>gamekeys</strong>
+        <nav aria-label="Links">
+          <a href="https://www.npmjs.com/package/gamekeys">npm</a>
+          <a href="https://github.com/Atomics-hub/gamekeys">github</a>
+        </nav>
+      </header>
+
+      <h1>Keyboard input,<br />without guessing.</h1>
+      <p class="intro">
+        Use <code>code</code> for physical controls and <code>key</code> for
+        characters. Works across QWERTY, AZERTY, Dvorak, and IMEs.
+      </p>
+
+      <div class="install" aria-label="Install command">
+        <code>npm install gamekeys</code>
+        <button id="copy-install" type="button">copy</button>
+      </div>
+
+      <pre
+        class="example"
+      ><code>import { physical, logical, named, matchesKey } from "gamekeys"
+
+const move  = physical("KeyW")
+const chat  = logical("w")
+const pause = named("Escape")
+
+matchesKey(event, move)</code></pre>
+
+      <section aria-labelledby="try-title">
+        <h2 id="try-title">Try it</h2>
+        <p>Press a key. WASD moves the dot.</p>
+
+        <div
+          id="arena"
+          class="arena"
+          tabindex="0"
+          aria-label="Keyboard movement playground"
+        >
+          <span id="orb" aria-hidden="true"></span>
+          <small>W A S D</small>
         </div>
 
-        <aside class="quick-reference" aria-label="Binding quick reference">
-          <div class="reference-head">
-            <span>QUICK REFERENCE</span>
-            <span>DO NOT INTERCHANGE</span>
-          </div>
-          <dl>
-            <div>
-              <dt><b>01</b> physical</dt>
-              <dd><code>event.code</code><span>POSITION</span></dd>
-            </div>
-            <div>
-              <dt><b>02</b> logical</dt>
-              <dd><code>event.key</code><span>CHARACTER</span></dd>
-            </div>
-            <div>
-              <dt><b>03</b> named</dt>
-              <dd><code>event.key</code><span>CONTROL</span></dd>
-            </div>
-          </dl>
-          <p class="margin-note">Same event shape. Three different promises.</p>
-        </aside>
-      </section>
+        <div class="keys" aria-label="Resolved movement labels">
+          <kbd id="label-w">W</kbd>
+          <kbd id="label-a">A</kbd>
+          <kbd id="label-s">S</kbd>
+          <kbd id="label-d">D</kbd>
+        </div>
 
-      <section id="tester" class="tester" aria-labelledby="tester-title">
-        <header class="section-rule">
-          <div>
-            <span>PLATE 01</span>
-            <span>LIVE KEY INSPECTION</span>
-          </div>
-          <h2 id="tester-title">Press a key. Inspect the contract.</h2>
+        <pre id="last-event" class="event" aria-live="polite">
+Press any key…</pre>
+
+        <div class="matches">
           <p>
-            The readout below uses the real event. Nothing is remapped or
-            guessed.
+            <code>physical("KeyW")</code>
+            <strong id="physical-state">waiting</strong>
           </p>
-        </header>
-
-        <div class="instrument">
-          <div class="instrument-labels" aria-hidden="true">
-            <span>A / POSITION</span>
-            <span>B / RAW SIGNAL</span>
-            <span>C / VERDICT</span>
-          </div>
-
-          <div class="movement-station">
-            <div class="station-copy">
-              <h3>Physical movement rig</h3>
-              <p>Focus the grid. Use the physical WASD cluster.</p>
-            </div>
-            <div
-              id="arena"
-              class="arena"
-              tabindex="0"
-              aria-label="Keyboard movement playground"
-            >
-              <div class="crosshair horizontal" aria-hidden="true"></div>
-              <div class="crosshair vertical" aria-hidden="true"></div>
-              <div id="orb" class="orb" aria-hidden="true"></div>
-              <p>CLICK / PRESS / MOVE</p>
-            </div>
-            <div class="key-cluster" aria-label="Resolved movement labels">
-              <kbd id="label-w">W</kbd>
-              <kbd id="label-a">A</kbd>
-              <kbd id="label-s">S</kbd>
-              <kbd id="label-d">D</kbd>
-            </div>
-          </div>
-
-          <div class="signal-station">
-            <div class="station-copy">
-              <h3>Browser signal</h3>
-              <p>Unedited fields received from KeyboardEvent.</p>
-            </div>
-            <pre id="last-event" aria-live="polite">Press any key…</pre>
-            <div class="signal-key">
-              <span>POSITION ≠ CHARACTER</span>
-              <span>CODE ≠ KEY</span>
-            </div>
-          </div>
-
-          <div class="verdict-station">
-            <div class="station-copy">
-              <h3>Binding verdict</h3>
-              <p>Each matcher reads only the field it promises.</p>
-            </div>
-            <ol class="verdicts">
-              <li>
-                <span><b>01</b> physical("KeyW")</span>
-                <strong id="physical-state">waiting</strong>
-              </li>
-              <li>
-                <span><b>02</b> logical("w")</span>
-                <strong id="logical-state">waiting</strong>
-              </li>
-              <li>
-                <span><b>03</b> named("Escape")</span>
-                <strong id="named-state">waiting</strong>
-              </li>
-            </ol>
-            <p class="tester-instruction">TRY: W · Z · ESCAPE</p>
-          </div>
+          <p>
+            <code>logical("w")</code>
+            <strong id="logical-state">waiting</strong>
+          </p>
+          <p>
+            <code>named("Escape")</code>
+            <strong id="named-state">waiting</strong>
+          </p>
         </div>
-      </section>
 
-      <section class="proofs" aria-label="Layout and label proofs">
-        <article class="proof proof-azerty">
-          <div class="proof-number" aria-hidden="true">02</div>
-          <div>
-            <p class="kicker">Layout proof</p>
-            <h2>Borrow an AZERTY event.</h2>
-            <p>
-              The physical W position on French AZERTY reports
-              <code>{ code: "KeyW", key: "z" }</code>.
-            </p>
-          </div>
+        <div class="check">
           <button id="simulate-azerty" type="button">Simulate AZERTY</button>
-          <p id="simulation-result" class="proof-output" role="status">
-            Awaiting test
-          </p>
-        </article>
+          <span id="simulation-result" role="status">Not run</span>
+        </div>
 
-        <article class="proof proof-label">
-          <div class="proof-number" aria-hidden="true">03</div>
-          <div>
-            <p class="kicker">Display proof</p>
-            <h2>Label only what you know.</h2>
-            <p>
-              Native layout map when available. Observed value or explicit
-              fallback when it is not. The source always travels with the label.
-            </p>
-          </div>
+        <div class="check">
           <button id="resolve-label" type="button">
             Resolve my KeyW label
           </button>
-          <code id="label-result" class="proof-output"
-            >{"value":null,"source":"unknown"}</code
-          >
-        </article>
-      </section>
-
-      <section id="method" class="method" aria-labelledby="method-title">
-        <header>
-          <p class="kicker">PLATE 04 / IMPLEMENTATION</p>
-          <h2 id="method-title">Write down the intent.</h2>
-        </header>
-        <div class="method-grid">
-          <div class="code-specimen" aria-label="gamekeys code example">
-            <div class="code-gutter" aria-hidden="true">
-              01<br />02<br />03<br />04<br />05<br />06<br />07
-            </div>
-            <pre><code><b>import</b> { physical, logical, named, matchesKey }
-  <b>from</b> <q>"gamekeys"</q>
-
-<b>const</b> move = <em>physical</em>(<q>"KeyW"</q>)
-<b>const</b> chat = <em>logical</em>(<q>"t"</q>)
-<b>const</b> pause = <em>named</em>(<q>"Escape"</q>)
-
-<em>matchesKey</em>(event, move)</code></pre>
-          </div>
-          <ol class="method-notes">
-            <li>
-              <span>01</span>
-              <p><b>Movement follows position.</b> QWERTY, AZERTY, Dvorak.</p>
-            </li>
-            <li>
-              <span>02</span>
-              <p><b>Text follows meaning.</b> The current layout stays real.</p>
-            </li>
-            <li>
-              <span>03</span>
-              <p><b>Controls keep their names.</b> Escape means Escape.</p>
-            </li>
-          </ol>
+          <code id="label-result">{"value":null,"source":"unknown"}</code>
         </div>
       </section>
 
-      <section class="closing">
-        <p>ZERO RUNTIME DEPENDENCIES / ESM + CJS / TYPES INCLUDED</p>
-        <a href="https://www.npmjs.com/package/gamekeys"
-          >Get gamekeys on npm ↗</a
-        >
-      </section>
+      <footer>Zero dependencies. MIT.</footer>
     </main>
-
-    <footer>
-      <span>GAMEKEYS / INPUT PROTOCOL 001</span>
-      <span>MIT © ATOMICS HUB</span>
-      <a href="https://github.com/Atomics-hub/gamekeys">GITHUB ↗</a>
-    </footer>
 
     <script type="module" src="./demo.js"></script>
   </body>
